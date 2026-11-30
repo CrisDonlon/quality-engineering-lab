@@ -4,7 +4,12 @@
   "description": "A developer-focused test platform demonstrating web/mobile automation, CI/CD, reporting, and test reliability.",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:web": "playwright test --config=apps/web/playwright.config.ts",
+    "test:web:headed": "playwright test --config=apps/web/playwright.config.ts --headed",
+    "test:web:ui": "playwright test --config=apps/web/playwright.config.ts --ui",
+    "test:web:report": "playwright show-report",
+    "lint": "biome lint apps"
   },
   "repository": {
     "type": "git",
@@ -19,15 +24,10 @@
   },
   "homepage": "https://github.com/CrisDonlon/web-mobile-test-platform#readme",
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "dotenv": "^18.0.10",
     "typescript": "^7.0.2"
-  },
-  "scripts" : {
-    "test:web": "playwright test --config=apps/web/playwright.config.ts",
-    "test:web:headed": "playwright test --config=apps/web/playwright.config.ts --headed",
-    "test:web:ui": "playwright test --config=apps/web/playwright.config.ts --ui",
-    "test:web:report": "playwright show-report"
   }
 }
