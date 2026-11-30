@@ -19,7 +19,7 @@ pids
 lib-cov
 
 # Coverage directory used by tools like istanbul
-coverage
+coverage/
 *.lcov
 
 # nyc test coverage
@@ -155,3 +155,22 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Playwright output
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Mobile app binaries and downloaded artifacts
+*.apk
+*.aab
+*.ipa
+apps/mobile/artifacts/
+
+# macOS
+.DS_Store
+
+# IDE / editor
+.idea/
+.vscode/
