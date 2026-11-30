@@ -1,0 +1,44 @@
+name: Open pull request
+
+on:
+  push:
+    branches:
+      - '**'
+      - '!main'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pull-request:
+    if: github.repository == 'CrisDonlon/web-mobile-test-platform'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a pull request for this branch
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const branch = context.ref.replace('refs/heads/', '');
+            const { owner, repo } = context.repo;
+            const existing = await github.rest.pulls.list({
+              owner,
+              repo,
+              head: `${owner}:${branch}`,
+              base: 'main',
+              state: 'open',
+            });
+
+            if (existing.data.length > 0) {
+              core.info(`An open pull request already exists for ${branch}.`);
+              return;
+            }
+
+            await github.rest.pulls.create({
+              owner,
+              repo,
+              head: branch,
+              base: 'main',
+              title: `Changes from ${branch}`,
+              body: `Automatically opened for pushes to \`${branch}\`.`,
+            });
