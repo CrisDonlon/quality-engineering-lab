@@ -1,11 +1,10 @@
-
-import { test as base, expect } from '@playwright/test';
-import { LoginPage } from '../pages/login-page';
-import { InventoryPage } from '../pages/inventory-page';
+import { test as base, expect } from "@playwright/test";
+import { LoginPage } from "../pages/login-page";
+import { ProductPage } from "../pages/product-page";
 
 type Fixtures = {
   authenticatedPage: undefined;
-  inventoryPage: InventoryPage;
+  productPage: ProductPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -15,7 +14,7 @@ export const test = base.extend<Fixtures>({
     const password = process.env.SAUCEDEMO_PASSWORD;
 
     if (username === undefined || password === undefined) {
-      throw new Error('SAUCEDEMO_USERNAME and SAUCEDEMO_PASSWORD must be set.');
+      throw new Error("SAUCEDEMO_USERNAME and SAUCEDEMO_PASSWORD must be set.");
     }
 
     await loginPage.goto();
@@ -25,8 +24,8 @@ export const test = base.extend<Fixtures>({
 
     await use(undefined);
   },
-  inventoryPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
-    await use(new InventoryPage(page));
+  productPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
+    await use(new ProductPage(page));
   },
 });
 
