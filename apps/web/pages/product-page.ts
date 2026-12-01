@@ -1,7 +1,7 @@
 
 import type { Page, Locator } from '@playwright/test';
 
-export class InventoryPage {
+export class ProductPage {
   readonly page: Page;
   readonly inventoryContainer: Locator;
 
