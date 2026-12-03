@@ -45,6 +45,7 @@ test.describe("Product Details Tests", () => {
 
     await expect(mainHeaderPage.cartLink).toHaveAccessibleName("Cart, empty");
   });
+  
   test("User can navigate back to the products page from the product details page", async ({
     productPage,
     productDetailsPage,
