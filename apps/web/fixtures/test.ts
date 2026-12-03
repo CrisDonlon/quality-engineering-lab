@@ -1,10 +1,14 @@
 import { test as base, expect } from "@playwright/test";
 import { LoginPage } from "../pages/login-page";
 import { ProductPage } from "../pages/product-page";
+import { MainHeaderPage } from "../pages/main-header-page";
+import { ProductDetailsPage } from "../pages/product-details-page";
 
 type Fixtures = {
   authenticatedPage: undefined;
   productPage: ProductPage;
+  mainHeaderPage: MainHeaderPage;
+  productDetailsPage: ProductDetailsPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -27,6 +31,12 @@ export const test = base.extend<Fixtures>({
   productPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
     await use(new ProductPage(page));
   },
+  productDetailsPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
+    await use(new ProductDetailsPage(page));
+  },
+  mainHeaderPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
+    await use(new MainHeaderPage(page));
+  }
 });
 
 export { expect };
