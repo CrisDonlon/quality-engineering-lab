@@ -32,9 +32,9 @@ export class ProductPage {
   }
 
   viewProductImage(productName: string): Locator {
-  return this.page.getByRole("img", {
-    name: productName,
-    exact: true,
-  });
-}
+    return this.page.getByRole("img", {
+      name: productName,
+      exact: true,
+    });
+  }
 }
