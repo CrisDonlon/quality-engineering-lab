@@ -30,7 +30,7 @@ test.describe("Cart Tests", () => {
     await expect(productPage.page).toHaveURL(/inventory\.html/);
     await expect(productPage.inventoryContainer).toBeVisible();
   });
-   test("User can proceed to checkout from the cart", async ({
+  test("User can proceed to checkout from the cart", async ({
     cartPage,
     checkoutPage,
   }) => {
