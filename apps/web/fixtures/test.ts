@@ -3,12 +3,16 @@ import { LoginPage } from "../pages/login-page";
 import { ProductPage } from "../pages/product-page";
 import { MainHeaderPage } from "../pages/main-header-page";
 import { ProductDetailsPage } from "../pages/product-details-page";
+import { CartPage } from "../pages/cart-page";
+import { CheckoutPage } from "../pages/checkout-page";
 
 type Fixtures = {
   authenticatedPage: undefined;
   productPage: ProductPage;
   mainHeaderPage: MainHeaderPage;
   productDetailsPage: ProductDetailsPage;
+  cartPage: CartPage;
+  checkoutPage: CheckoutPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -31,12 +35,27 @@ export const test = base.extend<Fixtures>({
   productPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
     await use(new ProductPage(page));
   },
-  productDetailsPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
+  productDetailsPage: async (
+    { page, authenticatedPage: _authenticatedPage },
+    use,
+  ) => {
     await use(new ProductDetailsPage(page));
   },
-  mainHeaderPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
+  mainHeaderPage: async (
+    { page, authenticatedPage: _authenticatedPage },
+    use,
+  ) => {
     await use(new MainHeaderPage(page));
-  }
+  },
+  cartPage: async ({ page, authenticatedPage: _authenticatedPage }, use) => {
+    await use(new CartPage(page));
+  },
+  checkoutPage: async (
+    { page, authenticatedPage: _authenticatedPage },
+    use,
+  ) => {
+    await use(new CheckoutPage(page));
+  },
 });
 
 export { expect };
