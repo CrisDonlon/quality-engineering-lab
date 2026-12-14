@@ -1,9 +1,10 @@
 import { test, expect } from "../fixtures/test";
+import { productNames } from "../test-data/products";
 
 test.describe("Cart Tests", () => {
   test.beforeEach(async ({ productPage, mainHeaderPage }) => {
-    await productPage.addToCartButton("Sauce Labs Backpack").click();
-    await productPage.addToCartButton("Sauce Labs Bike Light").click();
+    await productPage.addToCartButton(productNames.backpack).click();
+    await productPage.addToCartButton(productNames.bikeLight).click();
     await mainHeaderPage.cartLink.click();
   });
 
@@ -13,14 +14,14 @@ test.describe("Cart Tests", () => {
   });
 
   test("User can remove an item from their cart", async ({ cartPage }) => {
-    await cartPage.removeFromCartButton("Sauce Labs Backpack").click();
+    await cartPage.removeFromCartButton(productNames.backpack).click();
 
     await expect(cartPage.cartItem).toHaveCount(1);
   });
 
   test("User can remove all items from their cart", async ({ cartPage }) => {
-    await cartPage.removeFromCartButton("Sauce Labs Backpack").click();
-    await cartPage.removeFromCartButton("Sauce Labs Bike Light").click();
+    await cartPage.removeFromCartButton(productNames.backpack).click();
+    await cartPage.removeFromCartButton(productNames.bikeLight).click();
 
     await expect(cartPage.cartItem).toHaveCount(0);
   });
