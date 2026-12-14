@@ -1,5 +1,5 @@
 {
-  "name": "web-mobile-test-platform",
+  "name": "quality-engineering-lab",
   "version": "1.0.0",
   "description": "A developer-focused test platform demonstrating web/mobile automation, CI/CD, reporting, and test reliability.",
   "main": "index.js",
@@ -13,21 +13,22 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/CrisDonlon/web-mobile-test-platform.git"
+    "url": "https://github.com/CrisDonlon/quality-engineering-lab.git"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/CrisDonlon/web-mobile-test-platform/issues"
+    "url": "https://github.com/CrisDonlon/quality-engineering-lab/issues"
   },
-  "homepage": "https://github.com/CrisDonlon/web-mobile-test-platform#readme",
+  "homepage": "https://github.com/CrisDonlon/quality-engineering-lab#readme",
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "dotenv": "^18.0.10",
+    "pdf-parse": "^2.4.5",
     "typescript": "^7.0.2"
   }
 }

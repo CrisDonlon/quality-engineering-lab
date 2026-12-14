@@ -1,11 +1,12 @@
 import { test, expect } from "../fixtures/test";
+import { productNames } from "../test-data/products";
 
 test.describe("Product Details Tests", () => {
   test("User can see the product description on the product details page", async ({
     productPage,
     productDetailsPage,
   }) => {
-    await productPage.viewProductDetailsLink("Sauce Labs Backpack").click();
+    await productPage.viewProductDetailsLink(productNames.backpack).click();
 
     await expect(productDetailsPage.backToProductsLink).toBeVisible();
     await expect(productDetailsPage.productDescription).toBeVisible();
@@ -15,7 +16,7 @@ test.describe("Product Details Tests", () => {
     productPage,
     productDetailsPage,
   }) => {
-    await productPage.viewProductImage("Sauce Labs Backpack").click();
+    await productPage.viewProductImage(productNames.backpack).click();
 
     await expect(productDetailsPage.backToProductsLink).toBeVisible();
     await expect(productDetailsPage.productDescription).toBeVisible();
@@ -26,7 +27,7 @@ test.describe("Product Details Tests", () => {
     productDetailsPage,
     mainHeaderPage,
   }) => {
-    await productPage.viewProductDetailsLink("Sauce Labs Backpack").click();
+    await productPage.viewProductDetailsLink(productNames.backpack).click();
     await expect(productDetailsPage.backToProductsLink).toBeVisible();
     await productDetailsPage.addToCartButton.click();
 
@@ -38,19 +39,19 @@ test.describe("Product Details Tests", () => {
     productDetailsPage,
     mainHeaderPage,
   }) => {
-    await productPage.viewProductDetailsLink("Sauce Labs Backpack").click();
+    await productPage.viewProductDetailsLink(productNames.backpack).click();
     await expect(productDetailsPage.backToProductsLink).toBeVisible();
     await productDetailsPage.addToCartButton.click();
     await productDetailsPage.removeFromCartButton.click();
 
     await expect(mainHeaderPage.cartLink).toHaveAccessibleName("Cart, empty");
   });
-  
+
   test("User can navigate back to the products page from the product details page", async ({
     productPage,
     productDetailsPage,
   }) => {
-    await productPage.viewProductDetailsLink("Sauce Labs Backpack").click();
+    await productPage.viewProductDetailsLink(productNames.backpack).click();
     await expect(productDetailsPage.backToProductsLink).toBeVisible();
     await productDetailsPage.backToProductsLink.click();
 

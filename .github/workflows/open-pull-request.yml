@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   open-pull-request:
-    if: github.repository == 'CrisDonlon/web-mobile-test-platform'
+    if: github.repository == 'CrisDonlon/quality-engineering-lab'
     runs-on: ubuntu-latest
     steps:
       - name: Open a pull request for this branch
