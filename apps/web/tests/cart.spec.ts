@@ -11,12 +11,18 @@ test.describe("Cart Tests", () => {
   test("User can view the items in their cart", async ({ cartPage }) => {
     await expect(cartPage.page).toHaveURL(/cart\.html/);
     await expect(cartPage.cartItem).toHaveCount(2);
+    await expect(cartPage.cartProduct(productNames.backpack)).toHaveCount(1);
+    await expect(cartPage.cartProduct(productNames.bikeLight)).toHaveCount(1);
   });
 
-  test("User can remove an item from their cart", async ({ cartPage }) => {
+  test("Removing an item leaves the other product in the cart", async ({
+    cartPage,
+  }) => {
     await cartPage.removeFromCartButton(productNames.backpack).click();
 
     await expect(cartPage.cartItem).toHaveCount(1);
+    await expect(cartPage.cartProduct(productNames.backpack)).toHaveCount(0);
+    await expect(cartPage.cartProduct(productNames.bikeLight)).toHaveCount(1);
   });
 
   test("User can remove all items from their cart", async ({ cartPage }) => {
@@ -24,6 +30,8 @@ test.describe("Cart Tests", () => {
     await cartPage.removeFromCartButton(productNames.bikeLight).click();
 
     await expect(cartPage.cartItem).toHaveCount(0);
+    await expect(cartPage.cartProduct(productNames.backpack)).toHaveCount(0);
+    await expect(cartPage.cartProduct(productNames.bikeLight)).toHaveCount(0);
   });
 
   test("User can navigate back to the products page from the cart", async ({

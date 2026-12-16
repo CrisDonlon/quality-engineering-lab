@@ -15,9 +15,14 @@ export class CartPage {
     this.checkoutButton = page.getByRole("button", { name: "Checkout" });
   }
 
+  cartProduct(productName: string): Locator {
+    return this.cartItem.filter({
+      has: this.page.getByText(productName, { exact: true }),
+    });
+  }
+
   removeFromCartButton(productName: string): Locator {
-    return this.cartItem
-      .filter({ has: this.page.getByText(productName, { exact: true }) })
+    return this.cartProduct(productName)
       .getByRole("button", { name: "Remove", exact: true });
   }
 }

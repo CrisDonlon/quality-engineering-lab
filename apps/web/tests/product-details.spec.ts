@@ -9,6 +9,10 @@ test.describe("Product Details Tests", () => {
     await productPage.viewProductDetailsLink(productNames.backpack).click();
 
     await expect(productDetailsPage.backToProductsLink).toBeVisible();
+    await expect(productDetailsPage.productName).toHaveText(
+      productNames.backpack,
+    );
+    await expect(productDetailsPage.productPrice).toHaveText("$29.99");
     await expect(productDetailsPage.productDescription).toBeVisible();
   });
 
@@ -19,6 +23,10 @@ test.describe("Product Details Tests", () => {
     await productPage.viewProductImage(productNames.backpack).click();
 
     await expect(productDetailsPage.backToProductsLink).toBeVisible();
+    await expect(productDetailsPage.productName).toHaveText(
+      productNames.backpack,
+    );
+    await expect(productDetailsPage.productPrice).toHaveText("$29.99");
     await expect(productDetailsPage.productDescription).toBeVisible();
   });
 

@@ -7,6 +7,7 @@ import { CartPage } from "../pages/cart-page";
 import { CheckoutPage } from "../pages/checkout-page";
 
 type Fixtures = {
+  loginPage: LoginPage;
   authenticatedPage: undefined;
   productPage: ProductPage;
   mainHeaderPage: MainHeaderPage;
@@ -16,8 +17,10 @@ type Fixtures = {
 };
 
 export const test = base.extend<Fixtures>({
-  authenticatedPage: async ({ page }, use) => {
-    const loginPage = new LoginPage(page);
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
+  authenticatedPage: async ({ page, loginPage }, use) => {
     const username = process.env.SAUCEDEMO_USERNAME;
     const password = process.env.SAUCEDEMO_PASSWORD;
 
