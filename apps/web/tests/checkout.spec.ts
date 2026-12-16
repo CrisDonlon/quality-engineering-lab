@@ -12,9 +12,9 @@ test.describe("Checkout Tests", () => {
     await cartPage.checkoutButton.click();
   });
 
-  test("User can enter their information and move forward to the checkout overview page", async ({
-    checkoutPage,
-  }) => {
+  test("User can enter their information and move forward to the checkout overview page", {
+    tag: ["@critical", "@checkout"],
+  }, async ({ checkoutPage }) => {
     await checkoutPage.fillCheckoutInformation(checkoutFormData);
     await checkoutPage.continueButton.click();
 
@@ -22,9 +22,9 @@ test.describe("Checkout Tests", () => {
     await expect(checkoutPage.checkoutOverviewContainer).toBeVisible();
   });
 
-  test("Checkout requires each customer information field", async ({
-    checkoutPage,
-  }) => {
+  test("Checkout requires each customer information field", {
+    tag: ["@regression", "@checkout"],
+  }, async ({ checkoutPage }) => {
     await checkoutPage.continueButton.click();
 
     await expect(checkoutPage.errorMessage).toContainText(
@@ -44,19 +44,18 @@ test.describe("Checkout Tests", () => {
     );
   });
 
-  test("User can navigate back to the cart page from the checkout page", async ({
-    checkoutPage,
-    cartPage,
-  }) => {
+  test("User can navigate back to the cart page from the checkout page", {
+    tag: ["@regression", "@checkout", "@cart"],
+  }, async ({ checkoutPage, cartPage }) => {
     await checkoutPage.cancelButton.click();
 
     await expect(cartPage.page).toHaveURL(/cart\.html/);
     await expect(cartPage.cartItem).toHaveCount(2);
   });
 
-  test("User can complete the checkout process and view the confirmation page", async ({
-    checkoutPage,
-  }) => {
+  test("User can complete the checkout process and view the confirmation page", {
+    tag: ["@critical", "@checkout"],
+  }, async ({ checkoutPage }) => {
     await checkoutPage.fillCheckoutInformation(checkoutFormData);
     await checkoutPage.continueButton.click();
     await checkoutPage.finishButton.click();
@@ -67,9 +66,9 @@ test.describe("Checkout Tests", () => {
     );
   });
 
-  test("User can download a PDF order from the confirmation page", async ({
-    checkoutPage,
-  }) => {
+  test("User can download a PDF order from the confirmation page", {
+    tag: ["@critical", "@checkout"],
+  }, async ({ checkoutPage }) => {
     await test.step("Prepare an order with the expected products", async () => {
       await checkoutPage.fillCheckoutInformation(checkoutFormData);
       await checkoutPage.continueButton.click();

@@ -1,6 +1,8 @@
-import { test, expect } from "../fixtures/test";
+import { expect, test } from "../fixtures/test";
 
-test("User can log in and see the product page", async ({ loginPage }) => {
+test("User can log in and see the product page", {
+  tag: ["@smoke", "@login"],
+}, async ({ loginPage }) => {
   const username = process.env.SAUCEDEMO_USERNAME;
   const password = process.env.SAUCEDEMO_PASSWORD;
 
@@ -17,7 +19,9 @@ test("User can log in and see the product page", async ({ loginPage }) => {
   ).toBeVisible();
 });
 
-test("User cannot log in with invalid credentials", async ({ loginPage }) => {
+test("User cannot log in with invalid credentials", {
+  tag: ["@regression", "@login"],
+}, async ({ loginPage }) => {
   await loginPage.goto();
   await loginPage.login("invalid_user", "invalid_password");
 
